@@ -882,9 +882,10 @@ if ("IntersectionObserver" in window) {
     { rootMargin: "-45% 0px -50% 0px" },
   );
 
-  navLinks.forEach((link) => {
-    const section = document.querySelector(link.hash);
-    if (section) spy.observe(section);
+  // Watch every section, so sections without a nav link (GitHub)
+  // clear the underline instead of leaving the previous one on.
+  document.querySelectorAll("main section[id]").forEach((section) => {
+    spy.observe(section);
   });
 }
 
