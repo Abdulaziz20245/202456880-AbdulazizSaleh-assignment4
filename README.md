@@ -104,7 +104,7 @@ Total page weight is 337 KiB (it was 10.8 MB in Assignment 2, before the images 
 
 ## AI use (summary)
 
-I used **Claude Code** (Anthropic, Claude Opus 5.5) to plan and write the Assignment 3 and 4 features, compress images, run automated browser and Lighthouse tests, draft the documentation, and prepare the presentation slides and talk outline. I reviewed and tested the results. The full log, my changes and the declaration are in [`docs/ai-usage-report.md`](docs/ai-usage-report.md). Commits with AI-assisted code carry an `Assisted-by:` line.
+I used **Claude Code** (Anthropic, Claude Opus 5.5) to plan and write the Assignment 3 and 4 features, compress images, run automated browser and Lighthouse tests, draft the documentation, and prepare the presentation slides and talk outline. I also used **ChatGPT** to review the requirements and help word parts of the AI usage report. I reviewed and tested the results. The full log, my changes and the declaration are in [`docs/ai-usage-report.md`](docs/ai-usage-report.md). Commits with AI-assisted code carry an `Assisted-by:` line.
 
 ## Documentation
 

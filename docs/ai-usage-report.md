@@ -9,6 +9,7 @@ AI was used throughout this portfolio. In Assignment 4, I used Claude Code to st
 | Tool | How I used it |
 |---|---|
 | **Claude Code** (Anthropic, model Claude Opus 5.5), cloud session linked to my computer | **Code:** read my Assignment 3 code and the Assignment 4 instructions, suggested which features would make the site stand out, and wrote the HTML, CSS and JavaScript for them. **Testing:** ran Playwright browser tests at desktop and phone widths and Lighthouse audits. **Documentation:** updated `README.md`, `docs/technical-documentation.md` and drafted this report. **Presentation:** built `presentation/slides.pdf` and a 5–7 minute talk outline. |
+| **ChatGPT** (OpenAI, GPT-6.2) | Reviewed the Assignment 4 requirements with me and suggested wording for the Learning Outcomes, Responsible Use and declaration sections of this report. I kept only the statements that match what I actually did. |
 
 ## AI used for the presentation
 
@@ -38,7 +39,13 @@ AI was used throughout this portfolio. In Assignment 4, I used Claude Code to st
 
 ## Learning Outcomes
 
-**TODO (Abdulaziz): Write this in your own words. Ideas from this assignment: - how the native `<dialog>` element handles focus and Escape for you - how a list of action objects with `run()` functions makes a feature easy to extend - why the scroll handler uses requestAnimationFrame and transform - how a mailto: link with encodeURIComponent can replace a backend for a contact form - deploying a static site with GitHub Pages**
+- I learned how to use the native `<dialog>` element to create an interactive Quick actions palette with keyboard navigation and focus management.
+- I learned how organizing actions as JavaScript objects with `run()` functions makes the code more organized, reusable, and easier to extend.
+- I gained a better understanding of how `requestAnimationFrame` and CSS transforms can improve the performance of scroll-based features.
+- I learned how to implement a functional contact form without a backend using `mailto:` and `encodeURIComponent`.
+- I improved my understanding of accessibility, including ARIA attributes and keyboard navigation.
+- I gained practical experience deploying a static website using GitHub Pages and understanding how Lighthouse and Playwright can be used to evaluate website quality.
+- I learned how to use AI as a development assistant while maintaining responsibility for understanding and verifying the generated code.
 
 ## Responsible Use & Modifications
 
@@ -46,20 +53,27 @@ AI was used throughout this portfolio. In Assignment 4, I used Claude Code to st
 - Every AI-assisted commit is marked with an `Assisted-by:` line.
 - The AI conversations and the AI-generated version of the files (before my edits) are in the AI evidence ZIP on Blackboard, not in this repository.
 
-**TODO (Abdulaziz): Add what YOU reviewed, changed and tested by hand, for example: - which features you tried yourself and on which browsers/devices - anything you changed in the AI's code or text, and why**
+- I reviewed the generated HTML, CSS, and JavaScript to understand how the new features were implemented and integrated with my previous assignments.
+- I manually tested the Quick actions palette, keyboard shortcuts, project filtering, theme switching, navigation, and contact form.
+- I checked the responsive layout on desktop and mobile screen sizes to ensure the website remained usable and visually consistent.
+- I reviewed the portfolio content and documentation to ensure they accurately represented my personal information, projects, and experience.
+- I enabled GitHub Pages myself and verified that the deployed website was accessible.
+- I reviewed the AI-generated presentation slides and adapted the presentation outline into my own words.
+- I used AI as a supporting tool rather than a replacement for my own understanding of the course concepts.
 
 ## Usage Log
 
 | ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
 |----|--------------|------|---------|----------------|------------------------------------------|
 | C01 | Claude Code (Claude Opus 5.5) | 2026-11-21 | Assignment 3 (carried into this repository): project level/sort/reset, GitHub profile and repo filter/sort with timeout, errors and caching, visitor name, show/hide sections, contact form checks, visit timer, image compression, docs | `index.html`, `css/styles.css`, `js/script.js`, `assets/images/*`, `.gitignore`, `README.md`, `docs/*` | Verified with automated Playwright tests and Lighthouse (Performance 100), plus my own manual testing of filters, sorting, saved settings, the form and the GitHub section, as described in the Assignment 3 report. |
-| C02 | Claude Code (Claude Opus 5.5) | 2026-11-28 | Assignment 4: new repository from A3 with history, Quick actions palette, `mailto:` contact sending, copy email + toast, scroll progress, active nav link, back-to-top, favicon, Open Graph tags, 404 page, print styles, README, technical docs, this report, slides and talk outline | `index.html`, `404.html`, `css/styles.css`, `js/script.js`, `assets/images/favicon.svg`, `README.md`, `docs/*`, `presentation/slides.pdf` | AI verification: Prettier formatting check, Playwright tests at 1280 px and 375 px (palette via Ctrl+K and "/", project filter action, focus moves to the form, active nav link, no console errors, no horizontal scroll), Lighthouse 100/100/100/100 on desktop and mobile. Student review: **TODO (Abdulaziz): what you checked and changed yourself** |
+| C02 | Claude Code (Claude Opus 5.5) | 2026-11-28 | Assignment 4: new repository from A3 with history, Quick actions palette, `mailto:` contact sending, copy email + toast, scroll progress, active nav link, back-to-top, favicon, Open Graph tags, 404 page, print styles, README, technical docs, this report, slides and talk outline | `index.html`, `404.html`, `css/styles.css`, `js/script.js`, `assets/images/favicon.svg`, `README.md`, `docs/*`, `presentation/slides.pdf` | AI verification: Prettier formatting check, Playwright tests at 1280 px and 375 px (palette via Ctrl+K and "/", project filter action, focus moves to the form, active nav link, no console errors, no horizontal scroll), Lighthouse 100/100/100/100 on desktop and mobile. Student review: I reviewed the generated code, manually tested the Quick actions palette, keyboard shortcuts, contact form, project filters, theme switching, and responsive layout. I configured GitHub Pages, checked the deployed website, reviewed the documentation, and adapted the presentation outline into my own words. |
+| C03 | ChatGPT (GPT-6.2) | 2026-11-28 | Reviewed Assignment 4 requirements and assisted with completing the AI usage report | `docs/ai-usage-report.md` | Reviewed the suggested wording and retained only statements that accurately represent my work. |
 | A01 | Claude Code (Claude Opus 5.5) | 2026-11-28 | AI-generated version of the site, docs and slides before my edits | all of the above | Included in the evidence ZIP under `artifacts/`. |
 
 ## AI Usage Declaration
 
-> I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all the code I submitted.
+> I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all the code I submitted. I understand that undeclared AI use or a false declaration will be treated as plagiarism according to KFUPM regulations.
 
 Name: Abdulaziz Saleh  
 ID: 202456880  
-Date: **TODO (Abdulaziz): submission date**
+Date: 2026-11-28
