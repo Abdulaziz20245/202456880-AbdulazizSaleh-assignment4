@@ -1360,3 +1360,326 @@ main {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* =========================
+   Assignment 4: Polish & Quick Actions
+   ========================= */
+
+/* Scroll progress bar along the bottom of the sticky header */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+
+  width: 100%;
+  height: 2px;
+
+  background-color: var(--color-text);
+
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Active section in the navigation */
+.nav-links a.is-current {
+  color: var(--color-text);
+}
+
+.nav-links a.is-current::after {
+  transform: scaleX(1);
+}
+
+/* "Quick actions" button in the navbar */
+.palette-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.45rem 0.7rem;
+
+  background-color: transparent;
+  color: var(--color-text-muted);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+
+  font-size: 0.85rem;
+
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.palette-open:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-color: var(--color-text-muted);
+}
+
+.palette-open-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+kbd {
+  padding: 0.05rem 0.35rem;
+
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+/* Command palette dialog */
+.command-palette {
+  width: min(100% - 2rem, 560px);
+  max-height: min(70vh, 520px);
+  margin: 12vh auto auto;
+  padding: 0;
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.25);
+}
+
+.command-palette::backdrop {
+  background-color: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.command-palette[open] {
+  animation: pop-in 160ms ease-out;
+}
+
+.palette-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.palette-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+
+  background: transparent;
+  color: var(--color-text);
+
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+
+  font-size: 1rem;
+}
+
+.palette-input:focus-visible {
+  outline: none;
+}
+
+.palette-list {
+  margin: 0;
+  padding: 0.5rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.palette-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 0.6rem 0.75rem;
+
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.palette-list li[aria-selected="true"],
+.palette-list li:hover {
+  background-color: var(--color-surface);
+}
+
+.palette-list li[aria-selected="true"] {
+  box-shadow: inset 2px 0 0 var(--color-text);
+}
+
+.palette-group {
+  min-width: 4.5rem;
+
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.palette-empty {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.palette-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  margin: 0;
+  padding: 0.6rem 1.25rem;
+
+  border-top: 1px solid var(--color-border);
+
+  font-size: 0.75rem;
+}
+
+/* Copy email button matches the contact links */
+.copy-email {
+  padding: 0.6rem 1rem;
+
+  background-color: transparent;
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.copy-email:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-text-muted);
+}
+
+.form-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Back-to-top button */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+
+  display: grid;
+  place-items: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+
+  background-color: var(--color-text);
+  color: var(--color-background);
+
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+
+  font-size: 1.1rem;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Toast message */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 200;
+
+  max-width: calc(100% - 2rem);
+  padding: 0.7rem 1.1rem;
+
+  background-color: var(--color-text);
+  color: var(--color-background);
+
+  border-radius: var(--radius-small);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+
+  font-size: 0.9rem;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.75rem);
+
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 800px) {
+  .palette-open-kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .palette-open-label {
+    display: none;
+  }
+
+  .navbar {
+    gap: 0.6rem;
+  }
+
+  .palette-help {
+    display: none;
+  }
+}
+
+/* Print: a clean, ink-friendly copy of the portfolio */
+@media print {
+  .site-header,
+  .visitor-greeting,
+  .project-controls,
+  .contact-form,
+  .back-to-top,
+  .toast,
+  .section-toggle,
+  #github,
+  .visit-info {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-body {
+    display: block !important;
+  }
+
+  .project-card {
+    break-inside: avoid;
+  }
+}

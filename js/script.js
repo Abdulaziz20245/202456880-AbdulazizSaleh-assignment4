@@ -705,12 +705,24 @@ function setFormStatus(message, type) {
   formStatus.textContent = message;
 }
 
-// No backend: pretend to send so the visitor sees each step.
-function fakeSend() {
-  return new Promise((resolve) => setTimeout(resolve, 900));
+const CONTACT_EMAIL = "abdulaziz2006.saleh@gmail.com";
+
+// There is no backend, so the message is handed to the visitor's own
+// email app through a mailto: link with the subject and body filled in.
+function buildMailtoLink() {
+  const name = document.querySelector("#name").value.trim();
+  const email = document.querySelector("#email").value.trim();
+  const subjectSelect = document.querySelector("#subject");
+  const topic = subjectSelect.options[subjectSelect.selectedIndex].text;
+  const message = messageField.value.trim();
+
+  const subject = `Portfolio contact: ${topic}`;
+  const body = `${message}\n\n— ${name} (${email})`;
+
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-contactForm.addEventListener("submit", async (event) => {
+contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   // Step 1: check everything again (the button could be forced on).
@@ -726,19 +738,16 @@ contactForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  // Step 2: "send" while the button shows progress.
-  submitButton.disabled = true;
-  submitButton.textContent = "Sending…";
-  await fakeSend();
+  // Step 2: hand the message to the visitor's email app.
+  const name = document.querySelector("#name").value.trim().split(" ")[0];
+  window.location.href = buildMailtoLink();
 
   // Step 3: confirm, then clear the form for the next message.
-  const name = document.querySelector("#name").value.trim().split(" ")[0];
   setFormStatus(
-    `Thanks, ${name}! Your message is ready. This demo form does not send data yet.`,
+    `Thanks, ${name}! Your email app should open with the message ready. If it doesn't, use "Copy email" below.`,
     "success",
   );
   contactForm.reset();
-  submitButton.textContent = "Send Message";
   updateCharCount();
   updateSubmitState();
   renderGreeting();
@@ -792,3 +801,322 @@ document.addEventListener("visibilitychange", () => {
 });
 
 if (!document.hidden) startTimer();
+
+/* =========================================================
+   Assignment 4: polish and quick actions
+   ========================================================= */
+
+/* ---------- Toast: short messages that fade out ---------- */
+
+const toast = document.querySelector("#toast");
+let toastTimer = null;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2500);
+}
+
+/* ---------- Copy email to the clipboard ---------- */
+
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(CONTACT_EMAIL);
+    showToast("Email copied to clipboard");
+  } catch {
+    // Clipboard can be blocked (old browser, no HTTPS): show it instead.
+    showToast(`Email: ${CONTACT_EMAIL}`);
+  }
+}
+
+document.querySelector("#copy-email").addEventListener("click", copyEmail);
+
+/* ---------- Scroll progress, back-to-top and active link ---------- */
+
+const scrollProgress = document.querySelector(".scroll-progress");
+const backToTop = document.querySelector("#back-to-top");
+let scrollTicking = false;
+
+// Run at most once per frame while the visitor scrolls.
+function onScroll() {
+  if (scrollTicking) return;
+  scrollTicking = true;
+
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? window.scrollY / max : 0;
+
+    scrollProgress.style.transform = `scaleX(${progress})`;
+    backToTop.classList.toggle("is-visible", window.scrollY > 600);
+    scrollTicking = false;
+  });
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+backToTop.addEventListener("click", (event) => {
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+  document.querySelector("#main-content").focus({ preventScroll: true });
+});
+
+// Underline the nav link of the section currently on screen.
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          const isCurrent = link.hash === `#${entry.target.id}`;
+          link.classList.toggle("is-current", isCurrent);
+          if (isCurrent) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    },
+    // A section counts as "current" when it crosses the middle of the screen.
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+
+  navLinks.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section) spy.observe(section);
+  });
+}
+
+/* ---------- Command palette ----------
+   A searchable list of actions. Every action has a label, a
+   group, extra keywords for searching, and a run() function. */
+
+const palette = document.querySelector("#command-palette");
+const paletteInput = document.querySelector("#palette-input");
+const paletteList = document.querySelector("#palette-list");
+const paletteEmpty = document.querySelector("#palette-empty");
+const paletteButton = document.querySelector(".palette-open");
+
+// Show "⌘ K" on Apple devices and "Ctrl K" everywhere else.
+const isApple = /Mac|iPhone|iPad/.test(navigator.userAgent);
+document.querySelector(".palette-open-kbd").textContent = isApple
+  ? "⌘ K"
+  : "Ctrl K";
+
+function goTo(id) {
+  const target = document.getElementById(id);
+
+  // Open a hidden section first so the visitor actually sees it.
+  const toggle = target.querySelector(".section-toggle");
+  if (toggle && toggle.getAttribute("aria-expanded") === "false") {
+    toggle.click();
+  }
+  target.scrollIntoView();
+}
+
+function showProjects(topic) {
+  updateProjectView({ ...DEFAULT_VIEW, filter: topic });
+  goTo("projects");
+}
+
+function openLink(url) {
+  window.open(url, "_blank", "noopener");
+}
+
+const ACTIONS = [
+  ...navLinks.map((link) => ({
+    group: "Go to",
+    label: link.textContent.trim(),
+    keywords: "section jump scroll",
+    run: () => goTo(link.hash.slice(1)),
+  })),
+  {
+    group: "Go to",
+    label: "GitHub repositories",
+    keywords: "section repos code",
+    run: () => goTo("github"),
+  },
+  {
+    group: "Projects",
+    label: "Show Computer Vision projects",
+    keywords: "filter cv image opencv",
+    run: () => showProjects("Computer Vision"),
+  },
+  {
+    group: "Projects",
+    label: "Show Machine Learning projects",
+    keywords: "filter ml model",
+    run: () => showProjects("Machine Learning"),
+  },
+  {
+    group: "Projects",
+    label: "Show NLP projects",
+    keywords: "filter language text transformer",
+    run: () => showProjects("NLP"),
+  },
+  {
+    group: "Projects",
+    label: "Show all projects",
+    keywords: "reset filter clear",
+    run: () => showProjects("all"),
+  },
+  {
+    group: "Actions",
+    label: "Toggle light / dark theme",
+    keywords: "dark mode light mode colors appearance",
+    run: () => themeToggle.click(),
+  },
+  {
+    group: "Actions",
+    label: "Copy email address",
+    keywords: "contact clipboard mail",
+    run: copyEmail,
+  },
+  {
+    group: "Actions",
+    label: "Open resume (PDF)",
+    keywords: "cv download pdf",
+    run: () => openLink("assets/documents/My_Resume.pdf"),
+  },
+  {
+    group: "Actions",
+    label: "Write me a message",
+    keywords: "contact form email hire",
+    run: () => {
+      goTo("contact");
+      document.querySelector("#name").focus({ preventScroll: true });
+    },
+  },
+  {
+    group: "Links",
+    label: "Open GitHub profile",
+    keywords: "code repos",
+    run: () => openLink("https://github.com/Abdulaziz20245"),
+  },
+  {
+    group: "Links",
+    label: "Open LinkedIn profile",
+    keywords: "network career",
+    run: () =>
+      openLink("https://www.linkedin.com/in/abdulaziz-saleh-4215721a9/"),
+  },
+];
+
+let paletteMatches = [];
+let paletteIndex = 0;
+
+// Every word typed must appear somewhere in the action's text.
+function matchActions(query) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return ACTIONS.filter((action) => {
+    const text =
+      `${action.group} ${action.label} ${action.keywords}`.toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
+
+function renderPalette() {
+  paletteMatches = matchActions(paletteInput.value);
+  paletteIndex = Math.min(paletteIndex, Math.max(paletteMatches.length - 1, 0));
+
+  paletteList.innerHTML = paletteMatches
+    .map(
+      (action, index) => `
+      <li id="palette-option-${index}" role="option" data-index="${index}"
+          aria-selected="${index === paletteIndex}">
+        <span class="palette-group">${action.group}</span>
+        <span>${action.label}</span>
+      </li>`,
+    )
+    .join("");
+
+  paletteEmpty.hidden = paletteMatches.length > 0;
+
+  if (paletteMatches.length) {
+    paletteInput.setAttribute(
+      "aria-activedescendant",
+      `palette-option-${paletteIndex}`,
+    );
+    document
+      .querySelector(`#palette-option-${paletteIndex}`)
+      .scrollIntoView({ block: "nearest" });
+  } else {
+    paletteInput.removeAttribute("aria-activedescendant");
+  }
+}
+
+function openPalette() {
+  if (palette.open) return;
+  setMenuState(false);
+  paletteInput.value = "";
+  paletteIndex = 0;
+  paletteRanAction = false;
+  renderPalette();
+  palette.showModal();
+  paletteInput.focus();
+}
+
+let paletteRanAction = false;
+
+function runPaletteAction(index) {
+  const action = paletteMatches[index];
+  if (!action) return;
+  paletteRanAction = true;
+  palette.close();
+  action.run();
+}
+
+paletteButton.addEventListener("click", openPalette);
+
+paletteInput.addEventListener("input", () => {
+  paletteIndex = 0;
+  renderPalette();
+});
+
+paletteInput.addEventListener("keydown", (event) => {
+  const count = paletteMatches.length;
+
+  if (event.key === "ArrowDown" && count) {
+    event.preventDefault();
+    paletteIndex = (paletteIndex + 1) % count;
+    renderPalette();
+  } else if (event.key === "ArrowUp" && count) {
+    event.preventDefault();
+    paletteIndex = (paletteIndex - 1 + count) % count;
+    renderPalette();
+  } else if (event.key === "Enter") {
+    event.preventDefault();
+    runPaletteAction(paletteIndex);
+  }
+});
+
+paletteList.addEventListener("click", (event) => {
+  const option = event.target.closest("[data-index]");
+  if (option) runPaletteAction(Number(option.dataset.index));
+});
+
+// Clicking the dark backdrop (outside the box) closes the palette.
+palette.addEventListener("click", (event) => {
+  if (event.target === palette) palette.close();
+});
+
+// If the palette was closed without running anything, return focus to
+// the button. Otherwise the action decides where focus goes.
+palette.addEventListener("close", () => {
+  if (!paletteRanAction) paletteButton.focus();
+});
+
+// Ctrl/Cmd + K anywhere, or "/" when not typing in a field.
+document.addEventListener("keydown", (event) => {
+  const typing = event.target.closest("input, textarea, select");
+
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    if (palette.open) palette.close();
+    else openPalette();
+  } else if (event.key === "/" && !typing && !palette.open) {
+    event.preventDefault();
+    openPalette();
+  }
+});
