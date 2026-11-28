@@ -1110,7 +1110,9 @@ palette.addEventListener("close", () => {
 
 // Ctrl/Cmd + K anywhere, or "/" when not typing in a field.
 document.addEventListener("keydown", (event) => {
-  const typing = event.target.closest("input, textarea, select");
+  const typing =
+    event.target instanceof Element &&
+    event.target.closest("input, textarea, select");
 
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
