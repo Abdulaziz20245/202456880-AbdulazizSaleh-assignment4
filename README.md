@@ -1,4 +1,4 @@
-# Abdulaziz Saleh — Portfolio (Assignment 3: Advanced Functionality)
+# Abdulaziz Saleh — Portfolio (Assignment 4: Personal Web Application)
 
 Assignment 3 of **SWE 363 — Web Engineering & Development** at KFUPM. This single-page portfolio builds on Assignments 1 and 2 and adds more complex logic, a richer GitHub API integration, state that is remembered between visits, and performance work. It is built with plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
@@ -37,8 +37,8 @@ Assignment 3 of **SWE 363 — Web Engineering & Development** at KFUPM. This sin
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Abdulaziz20245/202456880-AbdulazizSaleh-assignment3.git
-   cd 202456880-AbdulazizSaleh-assignment3
+   git clone https://github.com/Abdulaziz20245/202456880-AbdulazizSaleh-assignment4.git
+   cd 202456880-AbdulazizSaleh-assignment4
    ```
 
 2. Open `index.html` in any modern browser, **or** (recommended) serve the folder so it behaves like a real website:
@@ -56,7 +56,7 @@ To reset everything the site remembers, clear this site's data in your browser (
 ## Project structure
 
 ```
-202456880-AbdulazizSaleh-assignment3/
+202456880-AbdulazizSaleh-assignment4/
 ├── README.md
 ├── index.html
 ├── css/
